@@ -1,0 +1,267 @@
+import type { Lesson, Module } from "./types";
+
+/**
+ * Materi disusun dari Petunjuk Teknis VBSS KRI (Koarmada I).
+ * Instruktur dapat menyunting/mengganti seluruh isi melalui menu "Kelola Modul & Materi".
+ */
+export const SOURCE_REF = "Juknis VBSS Kapal Perang Republik Indonesia (KRI) – Koarmada I";
+
+export const modules: Module[] = [
+  { id: "m1", order: 1, title: "Pengantar VBSS & Dasar Hukum Maritim", bab: "Bab I – II", cover: "law", duration: 0, quizId: "q1",
+    description: "Pengertian VBSS, maksud dan tujuan Juknis, dasar hukum penegakan hukum di laut, kedudukan Juknis, serta prinsip, asas, dan aturan pelibatan." },
+  { id: "m2", order: 2, title: "Perencanaan & Briefing Operasi", bab: "Bab II – III", cover: "plan", duration: 0, quizId: "q2",
+    description: "Organisasi Tim VBSS KRI dan Kopaska, eskalasi ancaman (compliant, non-compliant, opposed), urutan kegiatan perencanaan, dan dukungan operasi." },
+  { id: "m3", order: 3, title: "Prosedur Pendekatan & Komunikasi dengan Kapal", bab: "Bab IV – V", cover: "approach", duration: 0, quizId: "q3",
+    description: "Deteksi dan pengamatan kapal sasaran, komunikasi dan penghentian, penyiapan tim di sekoci (RHIB), debarkasi, observasi, serta formasi pendekatan (Visit)." },
+  { id: "m4", order: 4, title: "Boarding & Keselamatan Tim", bab: "Bab II & V", cover: "board", duration: 0, quizId: "q4",
+    description: "Perlengkapan individu, kemampuan pokok Tim VBSS, dan prosedur boarding yang aman dari tangga pilot hingga gerakan menuju anjungan." },
+  { id: "m5", order: 5, title: "Pemeriksaan Dokumen & Penggeledahan Kapal", bab: "Bab V", cover: "search", duration: 0, quizId: "q5",
+    description: "Tahap Search: pemeriksaan dokumen kapal dan muatan, pengendalian ABK, serta prinsip gerakan taktis tim saat menyisir lorong, ruangan, dan tangga." },
+  { id: "m6", order: 6, title: "Penyitaan, Barang Bukti & Dokumentasi", bab: "Bab V", cover: "seize", duration: 0, quizId: "q6",
+    description: "Tahap Seizure: penanganan orang yang diamankan, prosedur penanganan barang dicurigai, dan rantai dokumentasi barang bukti." },
+  { id: "m7", order: 7, title: "Debriefing & Pelaporan", bab: "Bab VI – VIII", cover: "report", duration: 0, quizId: "q7",
+    description: "Tahap pengakhiran (pelaporan, pengunduran, konsolidasi), struktur komando dan kendali, serta evaluasi dan penyempurnaan." },
+];
+
+const V = "https://video.guskamla.local/placeholder.mp4";
+
+const L = (moduleId: string, order: number, title: string, duration: number, summary: string, content: string[], keyPoints: string[]): Lesson => ({
+  id: `${moduleId}l${order}`,
+  moduleId,
+  order,
+  title,
+  duration,
+  videoUrl: V,
+  pdfName: `${moduleId.toUpperCase()}-${order}_${title.replace(/[^A-Za-z0-9]+/g, "_")}.pdf`,
+  summary,
+  content,
+  keyPoints,
+});
+
+export const lessons: Lesson[] = [
+  // ───────── Modul 1
+  L("m1", 1, "Apa Itu VBSS?", 15,
+    "Pengertian VBSS dan latar belakang disusunnya Petunjuk Teknis VBSS KRI.",
+    [
+      "TNI Angkatan Laut merupakan bagian integral TNI yang memiliki kewenangan penegakan hukum di laut sesuai Undang-Undang Nomor 34 Tahun 2004 tentang TNI.",
+      "VBSS (Visit, Board, Search, and Seizure) adalah kegiatan yang dilaksanakan oleh personel KRI maupun Kopaska yang memiliki kualifikasi, terorganisasi, dan terlatih untuk sebuah misi atau tugas, baik dalam operasi maupun latihan, guna menindak pelanggaran yang terjadi di laut.",
+      "Agar kegiatan VBSS terhadap kapal yang dicurigai atau diduga melanggar hukum dapat dilaksanakan dengan baik dan benar, diperlukan sebuah Petunjuk Teknis (Juknis) VBSS sebagai pedoman bersama.",
+      "Empat tahap inti VBSS:",
+      "• Visit – pendekatan, dimulai dari penghentian kapal sasaran.",
+      "• Board – menaiki kapal sasaran secara aman dan berurutan.",
+      "• Search – pencarian, penggeledahan, dan pemeriksaan.",
+      "• Seizure – penguasaan kapal, orang, dan/atau barang.",
+    ],
+    ["VBSS = Visit, Board, Search, and Seizure.", "Dilaksanakan oleh personel KRI atau Kopaska yang berkualifikasi dan terlatih.", "Kewenangan bersumber dari UU No. 34 Tahun 2004 tentang TNI."]),
+  L("m1", 2, "Maksud, Tujuan & Dasar Hukum", 20,
+    "Maksud dan tujuan Juknis serta landasan peraturan yang menjadi dasarnya.",
+    [
+      "Maksud: Juknis disusun untuk menjelaskan VBSS bagi pemegang kendali operasi di mana Tim VBSS dioperasikan.",
+      "Tujuan: sebagai pedoman agar tercapai kesamaan pola pikir, pola sikap, dan pola tindak dalam penindakan, dengan dasar keselamatan materiil dan personel serta kerja sama dalam menyelesaikan tugas pokok.",
+      "Dasar penyusunan Juknis antara lain:",
+      "• UU No. 3 Tahun 2002 tentang Pertahanan Negara.",
+      "• UU No. 34 Tahun 2004 tentang TNI.",
+      "• Perpang TNI No. 43 Tahun 2015, Kep Panglima TNI No. Kep/552/VII/2020, Perpang TNI No. 91 Tahun 2022, dan Kep Panglima TNI No. Kep/1077/X/2022 tentang doktrin dan petunjuk di lingkungan TNI.",
+      "• Perkasal No. 32/V/2009 tentang Prosedur Tetap Penegakan Hukum dan Penjagaan Keamanan di Wilayah Laut Yurisdiksi Nasional oleh TNI AL.",
+      "• Kep Kasal No. Kep/111/V/2018 tentang Doktrin TNI AL Jalesveva Jayamahe dan Kep Kasal No. Kep/36/VI/2011 tentang Bujuk Induk Pembinaan Bidang Operasi (PUM-5).",
+      "Kedudukan: Juknis VBSS KRI berada di bawah Doktrin Operasi Gakkum Kamla dan Jukgar Operasi Kamla.",
+    ],
+    ["Tujuan Juknis: kesamaan pola pikir, pola sikap, dan pola tindak.", "Perkasal No. 32/2009 adalah protap penegakan hukum di laut yurisdiksi nasional.", "Hierarki: Doktrin Ops Gakkum Kamla → Jukgar Ops Kamla → Juknis VBSS KRI."]),
+  L("m1", 3, "Prinsip, Asas & Aturan Pelibatan", 20,
+    "Prinsip dan asas VBSS, tujuan dan sasaran, serta aturan pelibatan (ROE).",
+    [
+      "Tujuan VBSS adalah melaksanakan pencegahan dan penindakan terhadap personel dan materiil yang diduga akan atau sedang melanggar aturan hukum nasional maupun internasional.",
+      "Sasaran: tercapainya kepastian kapal yang diperiksa mematuhi hukum; terkumpulnya informasi gerak kapal dan informasi terkait lainnya; serta terwujudnya kepastian bahwa kapal tidak terhubung dengan kejahatan di laut seperti terorisme, pembajakan, dan perompakan.",
+      "Prinsip VBSS:",
+      "• Dapat dipertanggungjawabkan berdasarkan hukum nasional dan internasional yang telah diratifikasi serta memperhatikan HAM.",
+      "• Terukur dan layak sesuai eskalasi ancaman, sehingga terhindar dari tindakan di luar batas kewajaran.",
+      "• Koordinasi, kebersamaan, dan sinergi tim.",
+      "• Sesuai prosedur dengan mempertimbangkan situasi daerah operasi, dilaksanakan secara tuntas.",
+      "Asas VBSS: Tujuan, Kesatuan Komando dan Pengendalian, Keamanan, Fleksibilitas, Tidak Kenal Menyerah, dan Kerahasiaan.",
+      "Aturan Pelibatan (ROE) mempertimbangkan wilayah yurisdiksi nasional yang sudah disepakati, wilayah yang belum disepakati, serta ketentuan hot pursuit (pengejaran seketika).",
+    ],
+    ["Tindakan harus terukur sesuai eskalasi ancaman.", "Enam asas: Tujuan, Kesatuan Komando & Pengendalian, Keamanan, Fleksibilitas, Tidak Kenal Menyerah, Kerahasiaan.", "ROE membedakan wilayah yang sudah/belum disepakati dan hot pursuit."]),
+
+  // ───────── Modul 2
+  L("m2", 1, "Organisasi Tim VBSS", 18,
+    "Susunan dan peran personel Tim VBSS KRI (7 orang) dan Tim VBSS Kopaska (12 orang).",
+    [
+      "Komandan KRI membawahi Tim VBSS KRI dan, bila dilibatkan, Tim VBSS Kopaska melalui garis komando-kendali dan garis koordinasi.",
+      "Tim VBSS KRI terdiri atas 7 personel:",
+      "• Pointman (pengaman depan) • Leader (Komandan Tim) • Radioman (personel komunikasi) • Gunner • Assistant Leader (Wadantim) • Rearman (pengaman belakang) • Motoris (juru mudi sekoci).",
+      "Tim VBSS Kopaska terdiri atas 12 personel yang terbagi menjadi Tim Boarding (Pointman, Leader, Radioman I, Breaker, Gunner I, Assistant Leader, Rearman) dan Tim Support (Sniper, Observer, Gunner II, Radioman II, Motoris).",
+      "Setiap personel harus memahami perannya sekaligus peran rekan setimnya agar tim tetap efektif saat terjadi perubahan situasi.",
+    ],
+    ["Tim VBSS KRI = 7 personel.", "Tim VBSS Kopaska = 12 personel (Tim Boarding + Tim Support).", "Leader adalah Komandan Tim VBSS; Assistant Leader adalah Wadantim."]),
+  L("m2", 2, "Eskalasi Ancaman & Kategori VBSS", 15,
+    "Tingkat ancaman compliant, non-compliant, opposed dan pembagian tugas tim.",
+    [
+      "Kegiatan VBSS secara garis besar dibedakan sesuai eskalasi ancaman: Patuh (Compliant), Tidak Patuh (Non-Compliant), dan Perlawanan (Opposed).",
+      "Tingkat ancaman compliant dan non-compliant dapat dilaksanakan oleh Tim VBSS KRI dalam operasi keamanan laut normal (Constabulary Role).",
+      "Tingkat ancaman opposed dapat dilaksanakan oleh Tim VBSS Kopaska dalam operasi dan latihan khusus (infiltrasi), latihan matra, dan latihan luar negeri (Keadaan Khusus).",
+      "Tim VBSS KRI dan Tim VBSS Kopaska memiliki batasan dalam penyelenggaraan VBSS; komandan wajib menilai kemampuan tim terhadap misi yang dihadapi.",
+    ],
+    ["Compliant & Non-Compliant → Tim VBSS KRI (Constabulary Role).", "Opposed → Tim VBSS Kopaska (Keadaan Khusus).", "Setiap tim memiliki batasan penyelenggaraan."]),
+  L("m2", 3, "Urutan Perencanaan & Dukungan", 20,
+    "Langkah perencanaan Komandan KRI dan Tim VBSS, serta empat bidang dukungan.",
+    [
+      "Constabulary Role – Komandan KRI: melaksanakan pendeteksian, melaksanakan pengenalan, menganalisa, membuat konsep manuver, dan membuat Surat Perintah (SP).",
+      "Constabulary Role – Tim VBSS KRI: menerima seluruh informasi, melaksanakan penilaian, membuat konsep manuver, dan menerima SP.",
+      "Keadaan Khusus – Komandan KRI: mengumpulkan informasi intelijen, melaksanakan pengenalan, menganalisa, melaporkan kepada Komando Atas (Kotas), membuat konsep manuver, dan menerima SP.",
+      "Keadaan Khusus – Tim VBSS Kopaska: menerima seluruh informasi, melaksanakan penilaian, membuat rencana operasi, melaksanakan drill/latihan, melaporkan kepada Komandan KRI, dan menerima SP.",
+      "Dukungan operasi meliputi: Intelijen, Komunikasi, Personel, dan Logistik.",
+      "Briefing yang baik memastikan setiap anggota memahami situasi, tujuan, pembagian tugas, rencana komunikasi, dan langkah darurat sebelum debarkasi.",
+    ],
+    ["Komandan KRI membuat SP; Tim VBSS menerima SP.", "Keadaan Khusus menambah laporan ke Kotas dan drill/latihan.", "Empat dukungan: Intelijen, Komunikasi, Personel, Logistik."]),
+
+  // ───────── Modul 3
+  L("m3", 1, "Deteksi, Pengamatan & Penghentian", 18,
+    "Tahap persiapan saat KRI mendeteksi dan mengamati kapal sasaran.",
+    [
+      "Persiapan dimulai saat KRI memasuki tahap deteksi dan pengamatan (detection and surveillance) terhadap kapal sasaran: tracking, identifikasi, penilaian awal, pengumpulan informasi/keterangan dari kapal sasaran, dan pelaporan kepada Komando Atas.",
+      "Komandan KRI (Constabulary Role) melaksanakan: peran tempur bahaya permukaan, komunikasi, penghentian kapal, penyiapan dan pengecekan Tim VBSS, pengarahan misi, serta memastikan keselamatan Tim VBSS.",
+      "Komunikasi dengan kapal sasaran (Vessel of Interest/VOI) dilakukan secara jelas, tegas, dan tercatat — identitas kapal, pelabuhan asal dan tujuan, muatan, jumlah awak, serta instruksi penghentian.",
+    ],
+    ["Deteksi → tracking → identifikasi → penilaian awal → laporan ke Kotas.", "Kapal sasaran disebut VOI (Vessel of Interest).", "Komandan KRI bertanggung jawab atas keselamatan Tim VBSS."]),
+  L("m3", 2, "Penyiapan Tim & Prosedur di Sekoci", 20,
+    "Pengecekan personel, perlengkapan, RHIB, radio, serta penempatan personel di sekoci.",
+    [
+      "Tim VBSS KRI melaksanakan pengecekan personel, perlengkapan, RHIB, radio, dan senjata; menerima pengarahan misi; lalu Leader memberikan pengarahan lanjutan.",
+      "Leader memastikan penempatan personel di dalam RHIB, membagi tugas sektor pengawasan, memimpin pelaksanaan debarkasi, dan melaksanakan observasi.",
+      "Penempatan personel di sekoci diatur berdasarkan strategi yang telah direncanakan — selain agar terlindung, juga memudahkan Pointman sebagai orang pertama yang naik dan melaksanakan pengamanan.",
+      "Setiap personel melaksanakan pengawasan sekeliling sekoci sesuai posisinya di haluan, tengah, dan buritan.",
+    ],
+    ["Cek: personel, perlengkapan, RHIB, radio, senjata.", "Leader membagi sektor pengawasan dan memimpin debarkasi.", "Posisi di sekoci memudahkan Pointman naik pertama."]),
+  L("m3", 3, "Debarkasi, Observasi & Formasi Pendekatan", 18,
+    "Debarkasi dari KRI, observasi jarak aman, dan formasi pendekatan ke VOI.",
+    [
+      "Setelah debarkasi dari KRI, tim melaksanakan observasi terhadap VOI dari jarak aman sesuai prosedur (pada skema Juknis digambarkan pada kisaran 300–500 yards) sebelum mendekat.",
+      "Tahap Visit (pendekatan) ke VOI via RHIB dapat menggunakan formasi Eselon Kanan/Kiri, Formasi Ende (beriringan), atau Formasi Banjar sesuai situasi dan jumlah sekoci.",
+      "Selama pendekatan, komunikasi dengan KRI dan VOI tetap dijaga; setiap perubahan situasi segera dilaporkan kepada Leader dan Komandan KRI.",
+    ],
+    ["Observasi dari jarak aman sebelum mendekat.", "Formasi: Eselon Kanan/Kiri, Ende, Banjar.", "Laporkan setiap perubahan situasi."]),
+
+  // ───────── Modul 4
+  L("m4", 1, "Perlengkapan & Kelengkapan Tim", 15,
+    "Individual gear, perlengkapan penindakan, dan kelengkapan penunjang Tim VBSS.",
+    [
+      "Individual gear: helm tempur, IPP (pelindung tubuh), kacamata pelindung, sarung tangan, elbow & knee pad, life vest, serta holster dan magazen.",
+      "Perlengkapan penindakan bertingkat dari alat non-mematikan hingga senjata organik, digunakan sesuai eskalasi ancaman dan aturan pelibatan.",
+      "Kelengkapan tim: alat komunikasi.",
+      "Kelengkapan penunjang: surat perintah, kamera, senter, borgol/ties, pensil dan catatan, logistik, serta alat keselamatan.",
+    ],
+    ["Life vest dan pelindung wajib bagi setiap personel.", "Surat perintah dan kamera termasuk kelengkapan penunjang.", "Penggunaan alat penindakan mengikuti eskalasi ancaman."]),
+  L("m4", 2, "Kemampuan Pokok Tim VBSS", 15,
+    "Kemampuan pokok yang harus dikuasai setiap anggota Tim VBSS.",
+    [
+      "Kemampuan pokok Tim VBSS meliputi:",
+      "• Tingkat kewaspadaan dan kesiapsiagaan.",
+      "• Pengamanan dan penguasaan senjata.",
+      "• Reactionary gap (jarak reaksi aman terhadap orang lain).",
+      "• Analisa garis tembakan.",
+      "• Pengamatan (observation).",
+      "• Penentuan lindung tinjau dan lindung tembak.",
+      "• Kecepatan pengambilan keputusan.",
+      "• Komunikasi taktis.",
+      "Kemampuan ini dibina melalui latihan rutin (drill) agar menjadi refleks dan tetap terukur di bawah tekanan.",
+    ],
+    ["Reactionary gap menjaga jarak aman dengan ABK.", "Komunikasi taktis dan kecepatan keputusan adalah kemampuan pokok.", "Dibina melalui drill rutin."]),
+  L("m4", 3, "Prosedur Boarding", 22,
+    "Langkah naik ke VOI secara aman hingga gerakan menuju anjungan.",
+    [
+      "Gunakan tangga atau sarana lain yang aman; proses naik turun tangga dilakukan secara berurutan.",
+      "Sebelum naik, Pointman memeriksa kondisi tangga pilot yang disediakan.",
+      "Bila terdapat ABK VOI di dekat titik naik, perintahkan untuk membuka pengaman railing.",
+      "Bila ada ABK yang ingin membantu (mengulurkan tangan, dsb.), tolak dengan baik dan tegas, lalu perintahkan mundur dan menjaga jarak 1–3 meter.",
+      "Selama boarding, Tim VBSS dan sekoci tetap dalam posisi siaga.",
+      "Pointman sebagai orang pertama yang naik segera melaksanakan sight screening atau lindung tinjau.",
+      "Setelah seluruh tim naik, sekoci mengelilingi VOI untuk meyakinkan sektor haluan hingga buritan lambung kanan/kiri aman.",
+      "Setelah diyakinkan aman, Dantim memimpin gerakan menuju anjungan dengan aman, efektif, dan efisien.",
+    ],
+    ["Pointman memeriksa tangga pilot dan naik pertama.", "Tolak bantuan ABK dengan tegas; jaga jarak 1–3 meter.", "Sekoci mengelilingi VOI setelah seluruh tim naik."]),
+
+  // ───────── Modul 5
+  L("m5", 1, "Pengamanan Anjungan & Pemeriksaan Dokumen", 20,
+    "Kontak dengan Nakhoda, pengumpulan ABK, dan pemeriksaan dokumen kapal.",
+    [
+      "Setelah anjungan aman, Dantim menemui Nakhoda, menunjukkan surat perintah, dan menjelaskan maksud pemeriksaan secara sopan namun tegas.",
+      "ABK dikumpulkan di tempat yang mudah diawasi; jumlah dan identitas dicocokkan dengan daftar awak (crew list).",
+      "Dokumen yang umumnya diperiksa (daftar periksa ini dapat disesuaikan instruktur): surat tanda kebangsaan/registrasi, surat ukur, sertifikat keselamatan, crew list, buku sijil, manifest muatan, port clearance, log book, serta izin usaha (khusus kapal ikan).",
+      "Setiap ketidaksesuaian dicatat secara rinci dan dilaporkan kepada Dantim untuk keputusan lanjut.",
+    ],
+    ["Tunjukkan surat perintah kepada Nakhoda.", "Cocokkan jumlah ABK dengan crew list.", "Catat setiap ketidaksesuaian dokumen."]),
+  L("m5", 2, "Pengendalian ABK & Keamanan Pemeriksaan", 15,
+    "Menjaga kendali atas awak kapal selama pemeriksaan berlangsung.",
+    [
+      "Tetapkan personel pengawas ABK dan jaga reactionary gap selama pemeriksaan.",
+      "Gunakan bahasa yang sederhana dan instruksi yang jelas; manfaatkan penerjemah bila diperlukan.",
+      "Hormati hak-hak awak kapal sesuai prinsip HAM sambil tetap waspada terhadap perubahan sikap (dari compliant menjadi non-compliant).",
+      "Laporkan setiap eskalasi segera kepada Dantim dan Komandan KRI.",
+    ],
+    ["Tetapkan pengawas ABK.", "Instruksi jelas dan sederhana.", "Waspadai perubahan eskalasi."]),
+  L("m5", 3, "Prinsip Gerakan Taktis Penggeledahan", 18,
+    "Konsep penyisiran lorong, simpang, ruangan, dan tangga sebagai satu tim.",
+    [
+      "Juknis memuat ilustrasi gerakan taktis Tim VBSS untuk situasi: belok kiri/kanan, lorong simpang empat, lurus ke depan, masuk ruangan satu pintu (buka ke dalam/ke luar), ruangan berjendela, dan memasuki tangga.",
+      "Prinsip umum: bergerak sebagai satu tim, setiap sektor diamati, komunikasi singkat dan jelas, serta tidak ada area yang dilewati tanpa diperiksa.",
+      "Detail teknik dan drill gerakan taktis diberikan oleh instruktur pada sesi praktik di kapal latih.",
+    ],
+    ["Bergerak sebagai satu tim dengan sektor tanggung jawab.", "Tidak ada ruang yang dilewati tanpa diperiksa.", "Drill teknik dilaksanakan pada sesi praktik."]),
+
+  // ───────── Modul 6
+  L("m6", 1, "Penanganan Orang yang Diamankan", 18,
+    "Urutan penanganan tawanan/orang yang diamankan pada tahap Seizure.",
+    [
+      "Urutan penanganan menurut Juknis: menjaga jarak aman, mengarahkan perhatian dan kesiapan terhadap orang yang diamankan, proses pendekatan, pengecekan, pemborgolan, lalu membawa ke tempat aman.",
+      "Penanganan dilaksanakan secara terukur, menghormati HAM, dan didokumentasikan.",
+      "Identitas, kondisi, dan barang milik orang yang diamankan dicatat secara rinci.",
+    ],
+    ["Jaga jarak aman sebelum mendekat.", "Cek → borgol → bawa ke tempat aman.", "Terukur dan menghormati HAM."]),
+  L("m6", 2, "Prosedur Penanganan Barang Dicurigai", 22,
+    "Delapan langkah penanganan barang dicurigai sesuai Juknis.",
+    [
+      "1) Laksanakan dokumentasi foto dan video sebelum menyentuh benda yang akan diamankan; buat perimeter bila diperlukan terhadap barang yang dicurigai (bahan peledak).",
+      "2) Laporkan kepada Dantim untuk aksi lanjut (pindahkan, amankan, biarkan di tempat semula, dsb.).",
+      "3) Gunakan sarung tangan saat menyentuh barang temuan.",
+      "4) Catat secara detail keadaan situasi sebelum, saat, dan sesudah.",
+      "5) Masukkan ke dalam plastik penyimpanan barang bukti.",
+      "6) Laksanakan pengamanan benda dan beri penanda.",
+      "7) Amankan dan laksanakan penahanan terhadap subjek pemilik benda mencurigakan; buat surat penahanan diduga barang bukti.",
+      "8) Laksanakan identifikasi mendalam terkait Person on Charge (POC) di lokasi benda ditemukan.",
+    ],
+    ["Dokumentasi foto/video SEBELUM menyentuh benda.", "Selalu gunakan sarung tangan.", "Beri penanda dan buat surat penahanan barang bukti."]),
+  L("m6", 3, "Dokumentasi & Rantai Barang Bukti", 15,
+    "Menjaga keutuhan barang bukti dari penemuan hingga serah terima.",
+    [
+      "Rantai barang bukti (chain of custody) memastikan setiap perpindahan barang bukti tercatat: siapa, kapan, di mana, dan dalam kondisi apa.",
+      "Gunakan formulir standar, label, dan nomor urut; foto barang bukti dengan skala dan penanda lokasi.",
+      "Serah terima barang bukti kepada pihak berwenang dilakukan dengan berita acara.",
+    ],
+    ["Setiap perpindahan barang bukti dicatat.", "Gunakan label dan nomor urut.", "Serah terima dengan berita acara."]),
+
+  // ───────── Modul 7
+  L("m7", 1, "Tahap Pengakhiran", 15,
+    "Pelaporan, pengunduran, dan konsolidasi setelah kegiatan VBSS.",
+    [
+      "Tahap pengakhiran meliputi prosedur pelaporan, pengunduran, dan konsolidasi.",
+      "Komandan KRI: melaksanakan pengecekan pengunduran Tim VBSS, konsolidasi dan evaluasi, serta membuat laporan ke Kotas.",
+      "Tim VBSS KRI: melaporkan kepada Komandan KRI, melaksanakan pengunduran dari kapal sasaran ke KRI, konsolidasi dan evaluasi, pengecekan personel maupun materiil, serta menyimpan seluruh peralatan dan kelengkapan.",
+    ],
+    ["Pengakhiran = pelaporan, pengunduran, konsolidasi.", "Cek personel dan materiil setelah kembali ke KRI.", "Komandan KRI melapor ke Kotas."]),
+  L("m7", 2, "Komando & Kendali", 15,
+    "Struktur komando dan kendali yang jelas dalam kegiatan VBSS.",
+    [
+      "Keberhasilan VBSS tidak terlepas dari sistem komando dan kendali yang baik, jelas, dan terstruktur, sehingga tidak terjadi simpang siur perintah dan penanggung jawab.",
+      "Komando: komando operasional di Komandan KRI; komando taktis di Dantim VBSS; pos komando taktis di KRI yang ditunjuk.",
+      "Kendali: kendali operasional di Komandan KRI sebagai On Scene Commander; kendali taktis di Komandan Tim VBSS.",
+    ],
+    ["Komando & kendali operasional: Komandan KRI (On Scene Commander).", "Komando & kendali taktis: Komandan Tim VBSS.", "Pos komando taktis di KRI yang ditunjuk."]),
+  L("m7", 3, "Debriefing, Laporan & Penyempurnaan", 15,
+    "Menyusun laporan dan debriefing untuk perbaikan berkelanjutan.",
+    [
+      "Debriefing membahas: kronologi, temuan, tindakan yang diambil, kendala, kondisi personel dan materiil, serta pelajaran yang dipetik.",
+      "Laporan disusun singkat, faktual, dan dilengkapi dokumentasi serta berita acara.",
+      "Keberhasilan ditentukan oleh konsistensi, disiplin diri, dan fokus menaati ketentuan Juknis. Saran penyempurnaan disampaikan secara tertulis kepada Asops Kasal.",
+    ],
+    ["Debriefing: kronologi, temuan, tindakan, kendala, pelajaran.", "Laporan faktual dengan dokumentasi.", "Saran penyempurnaan ke Asops Kasal."]),
+];
